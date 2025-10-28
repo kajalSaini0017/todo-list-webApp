@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <h1>To do list</h1>
+    <div class="box">
+        <div class="innerbox to">
+            <h2>you have only <span>6 task</span></h2>
+            <div class="top-controls">
+            <input class="tex" type="text" placeholder="Enter something...">
+            <button class="btn btn-add">Add</button>
+            <button class="btn btn-filter">Filter</button>
+            <select class="filter-select" style="display: none;">
+                <option value="all">All</option>
+                <option vlaue="completed">Completed</option>
+                <option value="pending">Pending</option>
+            </select>
+            </div>
+            
+            <ul class="task-list"></ul>
+        </div>             
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

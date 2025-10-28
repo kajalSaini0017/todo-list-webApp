@@ -1,0 +1,260 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(120deg, #a1c4fd, #c2e9fb);
+  padding: 20px;
+}
+
+/* Title */
+h1 {
+  margin-bottom: 25px;
+  color: #222;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Main box */
+.box {
+  background: #ffffff;
+  border-radius: 12px;
+  width: 50%;
+  min-width: 320px;
+  padding: 25px 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: center;
+}
+
+.innerbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.innerbox h2 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.innerbox h2 span {
+  color: #007bff;
+  font-weight: 600;
+}
+
+/* Add + Filter Row */
+.top-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+/* Input */
+.top-controls input {
+  flex: 1;
+  min-width: 160px;
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+}
+
+/* Add & Filter Buttons */
+.top-controls .btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.btn-add {
+  background: #007bff;
+  color: white;
+}
+.btn-add:hover {
+  background: #0056b3;
+}
+
+.btn-filter {
+  background: #6c757d;
+  color: white;
+}
+.btn-filter:hover {
+  background: #545b62;
+}
+
+/* Dropdown */
+.top-controls select {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #f9f9f9;
+}
+
+/* List Styling */
+ul {
+  list-style: none;
+  margin-top: 15px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Task Items */
+li {
+  width: 100%;
+  max-width: 500px;
+  background: #fff;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Task Text */
+li span {
+  flex: 1;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  padding: 8px 10px;
+  background: #f7f7f7;
+  border-radius: 6px;
+  color: #333;
+  min-width: 0;
+}
+
+/* Buttons inside list */
+.button-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+/* Button Styles */
+.button-group button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  transition: 0.3s;
+}
+
+.button-group .done {
+  background: #28a745;
+}
+.button-group .done:hover {
+  background: #1e7e34;
+}
+
+.button-group .edit {
+  background: #ffc107;
+  color: #222;
+}
+.button-group .edit:hover {
+  background: #e0a800;
+}
+
+.button-group .del {
+  background: #dc3545;
+}
+.button-group .del:hover {
+  background: #b02a37;
+}
+
+/* Completed Task */
+.done-text {
+  text-decoration: line-through;
+  color: gray;
+}
+
+.cle-btn{
+    background-color: #007bff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    margin: 10px 5px;
+}
+
+.cle-btn:hover{
+    background-color: #0056b3;
+    cursor: pointer;
+}
+/* Responsive Adjustments */
+@media (max-width: 680px) {
+  .box {
+    width: 90%;
+  }
+
+  .top-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .top-controls input {
+    width: 100%;
+  }
+
+  .top-controls .btn {
+    width: 100%;
+  }
+
+  li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  li span {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .button-group {
+    width: 100%;
+    justify-content: space-around;
+  }
+
+  .button-group button {
+    display: flex;
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 900px) {
+  .box {
+    width: 70%;
+  }
+}
