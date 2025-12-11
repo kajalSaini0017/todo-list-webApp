@@ -6,7 +6,7 @@ const spantag = document.querySelector('h2 span');
 const ul =document.querySelector(".task-list");
 const filterBtn =document.querySelector(".btn-filter");
 const filterSelect = document.querySelector(".filter-select");
-const maxTasks = 6;
+const maxTasks = 10;
 
 // load from localStorage or start empty
 let todos = JSON.parse(localStorage.getItem('todos') || '[]');
@@ -27,11 +27,30 @@ function updateCounter() {
   const remaining = Math.max(0, maxTasks - todos.length);
   spantag.textContent = remaining === maxTasks ? `${maxTasks} task` : `${remaining} pending`;
 }
+
+//FEATURE: button recorder function
+function recorderButtons(li,doneBtn,btnGroup,span){
+  if(window.innerWidth < 680){
+    //Mobile: done btn last
+    btnGroup.prepend(doneBtn)
+    li.innerHTML="";
+    li.append(span,btnGroup);
+  }
+  else{
+    //desktop: done btn first
+    li.innerHTML="";
+    li.append(doneBtn,span,btnGroup);
+  }
+}
+
 function render(filter = 'all') {
   ul.innerHTML = '';
   todos.forEach((todo, index) => {
     if (filter === 'Completed' && !todo.done) return;
     if (filter === 'pending' && todo.done) return;
+    
+   
+
 
     const li = document.createElement('li');
     const span = document.createElement('span');
@@ -41,36 +60,74 @@ function render(filter = 'all') {
     const btnGroup = document.createElement("div");
     btnGroup.classList.add("button-group");
 
-    const doneBtn = document.createElement('button'); doneBtn.textContent = 'Done';
+    const doneBtn = document.createElement('button');
     doneBtn.classList.add("done");
+    const icon = document.createElement("i");
+    icon.className="fa fa-check";
+    if(todo.done){icon.classList.add("done-icon-green")}
+    doneBtn.append(icon);
 
-    const editBtn = document.createElement('button'); editBtn.textContent = 'Edit';
+    const editBtn = document.createElement('button');
     editBtn.classList.add("edit");
+    const editicon = document.createElement("i");
+    editicon.className="fa fa-pencil";
+    editBtn.append(editicon)
 
-    const delBtn = document.createElement('button'); delBtn.textContent = 'Delete';
-    delBtn.classList.add("del")
+    const delBtn = document.createElement('button'); 
+    delBtn.classList.add("del");
+    const deleteicon = document.createElement("i");
+    deleteicon.className="fa fa-trash";
+    delBtn.append(deleteicon)
 
     doneBtn.addEventListener('click', () => {
       todos[index].done = !todos[index].done;
       save();
+     
       render(filterSelect.value || 'all');
     });
 
-    editBtn.addEventListener('click', () => {
-      if (editBtn.textContent === 'Edit') {
-        const input = document.createElement('input');
-        input.type = 'text';
-        input.value = todo.text;
-        li.replaceChild(input, span);
-        input.focus();
-        editBtn.textContent = 'Save';
-      } else {
-        const input = li.querySelector('input');
-        todos[index].text = input.value.trim() || todo.text;
-        save();
-        render(filterSelect.value || 'all');
-      }
-    });
+    // --- Replace existing editBtn.addEventListener with this ---
+editBtn.addEventListener('click', () => {
+  const currentInput = li.querySelector('input');
+
+  // If input exists -> we're in "edit mode", so Save
+  if (currentInput) {
+    const newVal = currentInput.value.trim();
+    // if empty, keep old text
+    todos[index].text = newVal || todo.text;
+    save();
+    render(filterSelect.value || 'all'); // re-render to restore buttons
+    return;
+  }
+
+  // Otherwise -> enter edit mode
+  const inputEl = document.createElement('input');
+  inputEl.type = 'text';
+  inputEl.value = todo.text;
+  // replace span with input
+  li.replaceChild(inputEl, span);
+  inputEl.focus();
+
+  // change icon to save icon
+  editBtn.innerHTML = ''; // clear current (pencil) icon
+  const saveIcon = document.createElement('i');
+  saveIcon.className = 'fa fa-save';
+  editBtn.append(saveIcon);
+
+  // Optional: save on Enter key
+  inputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const newVal = inputEl.value.trim();
+      todos[index].text = newVal || todo.text;
+      save();
+      render(filterSelect.value || 'all');
+    }
+    if (e.key === 'Escape') {
+      // Cancel edit: restore original text without saving
+      render(filterSelect.value || 'all');
+    }
+  });
+});
 
     delBtn.addEventListener('click', () => {
       todos.splice(index, 1);
@@ -79,8 +136,9 @@ function render(filter = 'all') {
       if (todos.length === 0 && div.contains(clearBtn)) clearBtn.remove();
     });
      
-    btnGroup.append(doneBtn,editBtn,delBtn)
-    li.append(span,btnGroup);
+    btnGroup.append(editBtn,delBtn)
+    li.append(doneBtn,span,btnGroup);
+    recorderButtons(li,doneBtn,btnGroup,span);
     ul.append(li);
   });
   updateCounter();
@@ -90,6 +148,15 @@ function render(filter = 'all') {
 addBtn.addEventListener('click', () => {
   const value = input.value.trim();
   if (!value) return;
+
+  //duplicate check
+  const exist = todos.some(t=> t.text.toLowerCase()=== value.toLowerCase());
+  if(exist){
+    alert("Task already exists!");
+    input.value="";
+    return;
+  }
+
   if (todos.length >= maxTasks) {
     alert('Maximum tasks reached');
     input.value = '';
@@ -123,3 +190,5 @@ filterSelect.addEventListener('change', () => {
 
 // initial render on page load
 render();
+
+window.addEventListener("resize",()=>render(filterSelect.value || 'all') );
