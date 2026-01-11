@@ -35,9 +35,10 @@ function recorderButtons(li,doneBtn,btnGroup,span){
   span.remove();
   btnGroup.remove();
   if(window.innerWidth < 680){
-    //Mobile: done btn last
-    li.append(span,btnGroup);
+    //Mobile: done btn last   
     btnGroup.prepend(doneBtn);
+    li.append(span,btnGroup);
+
   }
   else{
     //desktop: done btn first
@@ -193,4 +194,13 @@ filterSelect.addEventListener('change', () => {
 // initial render on page load
 render();
 
-window.addEventListener("resize",()=>render(filterSelect.value || 'all') );
+let lastView = window.innerWidth < 680 ? "mobile" : "desktop";
+
+window.addEventListener("resize", () => {
+  const currentView = window.innerWidth < 680 ? "mobile" : "desktop";
+
+  if (currentView !== lastView) {
+    lastView = currentView;
+    render(filterSelect.value || 'all');
+  }
+});
