@@ -30,15 +30,17 @@ function updateCounter() {
 
 //FEATURE: button recorder function
 function recorderButtons(li,doneBtn,btnGroup,span){
+  //remove only if already exists 
+  doneBtn.remove();
+  span.remove();
+  btnGroup.remove();
   if(window.innerWidth < 680){
     //Mobile: done btn last
-    btnGroup.prepend(doneBtn)
-    li.innerHTML="";
     li.append(span,btnGroup);
+    btnGroup.prepend(doneBtn);
   }
   else{
     //desktop: done btn first
-    li.innerHTML="";
     li.append(doneBtn,span,btnGroup);
   }
 }
